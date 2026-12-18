@@ -1,26 +1,96 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Backgrounds & Surfaces */
+  --background: hsl(216 25% 97%);           /* #F4F6F9 - Clean industrial cool white */
+  --foreground: hsl(222 47% 11%);           /* #0B1221 - Deep charcoal slate text */
+  --card: hsl(0 0% 100%);                   /* #FFFFFF - Pure white cards */
+  --card-foreground: hsl(222 47% 11%);      /* #0B1221 */
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(222 47% 11%);
+
+  /* Brand Accents */
+  --primary: hsl(240 100% 25%);             /* #000080 - Deep Navy (Main Brand Accent) */
+  --primary-foreground: hsl(0 0% 100%);     /* #FFFFFF */
+
+  --secondary: hsl(142 73% 35%);            /* #189947 - Industrial Green (Highlight / Energy Accent) */
+  --secondary-foreground: hsl(0 0% 100%);   /* #FFFFFF */
+
+  /* Neutrals & Borders */
+  --muted: hsl(214 32% 93%);                /* #E9EEF4 - Soft icon containers & subtle surfaces */
+  --muted-foreground: hsl(215 16% 36%);     /* #4D5B6E - Body copy & subtitles */
+  --accent: hsl(214 32% 93%);               /* #E9EEF4 - Hover background for ghost items */
+  --accent-foreground: hsl(240 100% 25%);   /* #000080 */
+
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --border: hsl(214 24% 86%);               /* #D2DAE3 - Subtle hairline dividers */
+  --input: hsl(214 24% 86%);
+  --ring: hsl(240 100% 25%);                /* #000080 */
+
+  /* Radii */
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-[#000080]/15 selection:text-[#000080];
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Subtle metallic studio light streaks */
+.metallic-streaks {
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, 0.55) 62%, rgba(255, 255, 255, 0) 78%),
+    linear-gradient(180deg, #F4F6F9 0%, #FFFFFF 55%, #F4F6F9 100%);
+}
+
+/* Hero THERMOX watermark bottom mist dissolve */
+.thermox-watermark-mask {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 95%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 95%);
 }
