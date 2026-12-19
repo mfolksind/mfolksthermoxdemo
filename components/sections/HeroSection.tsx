@@ -106,10 +106,10 @@ export function HeroSection() {
         {/* Soft top-left white shade so the navbar logo stays clearly visible */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 h-56 w-96"
+          className="pointer-events-none absolute top-0 left-0 h-[340px] w-[640px]"
           style={{
             background:
-              "radial-gradient(ellipse at top left, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 38%, rgba(255,255,255,0) 74%)",
+              "radial-gradient(ellipse at 0% 0%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.42) 25%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0) 72%)",
           }}
         />
       </div>
