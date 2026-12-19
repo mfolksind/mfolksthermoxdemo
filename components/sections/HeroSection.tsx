@@ -5,23 +5,59 @@ import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function HeroSection() {
-  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const videoARef = React.useRef<HTMLVideoElement>(null);
+  const videoBRef = React.useRef<HTMLVideoElement>(null);
+  const [activeLayer, setActiveLayer] = React.useState<"A" | "B">("A");
+  const activeLayerRef = React.useRef<"A" | "B">("A");
+  const crossfadingRef = React.useRef(false);
 
   React.useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const videoA = videoARef.current;
+    const videoB = videoBRef.current;
+    if (!videoA || !videoB) return;
 
-    const applySpeed = () => {
+    const applySpeed = (video: HTMLVideoElement) => {
       video.playbackRate = 1.5;
     };
 
-    applySpeed();
-    video.addEventListener("loadedmetadata", applySpeed);
-    video.addEventListener("play", applySpeed);
+    const startCrossfade = (current: HTMLVideoElement, next: HTMLVideoElement, nextLayer: "A" | "B") => {
+      if (crossfadingRef.current) return;
+      if (!current.duration || Number.isNaN(current.duration)) return;
+
+      const remaining = current.duration - current.currentTime;
+      if (remaining <= 1.8) {
+        crossfadingRef.current = true;
+        activeLayerRef.current = nextLayer;
+        next.currentTime = 0;
+        applySpeed(next);
+        next.play().catch(() => {});
+        setActiveLayer(nextLayer);
+
+        window.setTimeout(() => {
+          current.pause();
+          current.currentTime = 0;
+          crossfadingRef.current = false;
+        }, 1250);
+      }
+    };
+
+    const onTimeA = () => {
+      if (activeLayerRef.current === "A") startCrossfade(videoA, videoB, "B");
+    };
+    const onTimeB = () => {
+      if (activeLayerRef.current === "B") startCrossfade(videoB, videoA, "A");
+    };
+
+    applySpeed(videoA);
+    applySpeed(videoB);
+    videoA.play().catch(() => {});
+
+    videoA.addEventListener("timeupdate", onTimeA);
+    videoB.addEventListener("timeupdate", onTimeB);
 
     return () => {
-      video.removeEventListener("loadedmetadata", applySpeed);
-      video.removeEventListener("play", applySpeed);
+      videoA.removeEventListener("timeupdate", onTimeA);
+      videoB.removeEventListener("timeupdate", onTimeB);
     };
   }, []);
 
@@ -30,15 +66,26 @@ export function HeroSection() {
       {/* Full-bleed smooth background video */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
-          ref={videoRef}
-          autoPlay
+          ref={videoARef}
           muted
-          loop
           playsInline
           preload="auto"
-          className="h-full w-full object-cover object-center brightness-[0.95] contrast-[1.06] saturate-[1.05]"
+          className={`absolute inset-0 h-full w-full object-cover object-center scale-[1.12] origin-top-left brightness-[0.95] contrast-[1.06] saturate-[1.05] transition-opacity duration-[1200ms] ease-in-out ${
+            activeLayer === "A" ? "opacity-100" : "opacity-0"
+          }`}
         >
-          <source src="/media/hero-spray.mp4" type="video/mp4" />
+          <source src="/media/trimmed_018f050589524ccdbad7d106595a8758.mp4" type="video/mp4" />
+        </video>
+        <video
+          ref={videoBRef}
+          muted
+          playsInline
+          preload="auto"
+          className={`absolute inset-0 h-full w-full object-cover object-center scale-[1.12] origin-top-left brightness-[0.95] contrast-[1.06] saturate-[1.05] transition-opacity duration-[1200ms] ease-in-out ${
+            activeLayer === "B" ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <source src="/media/trimmed_018f050589524ccdbad7d106595a8758.mp4" type="video/mp4" />
         </video>
 
         {/* Smooth atmospheric dark gradient overlay */}
@@ -54,6 +101,15 @@ export function HeroSection() {
           style={{
             background:
               "linear-gradient(180deg, rgba(11,18,33,0.42) 0%, rgba(11,18,33,0) 28%, rgba(11,18,33,0.78) 100%)",
+          }}
+        />
+        {/* Soft top-left white shade so the navbar logo stays clearly visible */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 h-56 w-96"
+          style={{
+            background:
+              "radial-gradient(ellipse at top left, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 38%, rgba(255,255,255,0) 74%)",
           }}
         />
       </div>

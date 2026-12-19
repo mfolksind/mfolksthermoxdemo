@@ -34,11 +34,23 @@ const slides: Slide[] = [
     tag: "Turnkey Plants",
     title: "Complete Coating Plants",
     text: "Spray booths, dust collection, robotics and operator training, delivered as one working setup.",
-    media: { type: "video", src: "/media/hero-spray.mp4" },
+    media: { type: "image", src: "/media/booth-coating.png" },
+  },
+  {
+    tag: "Marine & Offshore",
+    title: "Hull & Marine Protection",
+    text: "Zinc and aluminium thermal spray coatings engineered for long-term saltwater corrosion resistance.",
+    media: { type: "image", src: "/media/marine-coating.jpg" },
+  },
+  {
+    tag: "Heavy Infrastructure",
+    title: "Storage Tanks & Structures",
+    text: "On-site protective coatings for large industrial vessels, towers and steel infrastructure.",
+    media: { type: "image", src: "/media/tank-coating.jpg" },
   },
 ];
 
-const INTERVAL = 4200;
+const INTERVAL = 3000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function Media({ slide, active }: { slide: Slide; active: boolean }) {
@@ -90,6 +102,7 @@ export function SolutionsStackSection() {
   const total = slides.length;
   const [active, setActive] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
+  const touchStartX = React.useRef<number | null>(null);
 
   // Auto-run: each new card enters from the LEFT and moves right into the centre
   React.useEffect(() => {
@@ -128,9 +141,25 @@ export function SolutionsStackSection() {
 
       {/* Auto-running carousel stage (does not capture page scroll) */}
       <div
-        className="relative h-[440px] sm:h-[500px] lg:h-[540px] w-full"
+        className="relative h-[440px] sm:h-[500px] lg:h-[540px] w-full touch-pan-y"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
+        onTouchStart={(e) => {
+          setPaused(true);
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          const startX = touchStartX.current;
+          const endX = e.changedTouches[0]?.clientX ?? null;
+          if (startX !== null && endX !== null) {
+            const diff = startX - endX;
+            if (Math.abs(diff) > 40) {
+              setActive((a) => (diff > 0 ? (a + 1) % total : (a - 1 + total) % total));
+            }
+          }
+          touchStartX.current = null;
+          setPaused(false);
+        }}
       >
         {slides.map((slide, i) => {
           const offset = getOffset(i);

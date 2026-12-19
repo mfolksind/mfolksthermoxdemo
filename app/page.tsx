@@ -14,9 +14,9 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
+        <WhoWeAreSection />
         <ProductsSection />
         <SolutionsStackSection />
-        <WhoWeAreSection />
         <GlobalPresenceSection />
         <TestimonialsSection />
         <FaqSection />

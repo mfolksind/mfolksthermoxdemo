@@ -86,13 +86,13 @@ export function WhoWeAreSection() {
       {/* Bottom-Left Technical Line-Art Sketch of Thermal Spray Gun */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -left-8 bottom-0 w-[340px] sm:w-[440px] lg:w-[500px] opacity-45"
+        className="pointer-events-none select-none absolute -left-8 bottom-0 w-[340px] sm:w-[440px] lg:w-[500px] opacity-75"
       >
         <svg
           viewBox="0 0 520 300"
           fill="none"
           className="w-full h-auto"
-          stroke="#94A3B8"
+          stroke="#334155"
           strokeWidth="1.15"
           strokeLinecap="round"
           strokeLinejoin="round"

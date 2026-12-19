@@ -5,21 +5,21 @@ import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import worldData from "world-atlas/countries-110m.json";
 
-const ACTIVE_COUNTRIES: Record<string, { name: string; flag: string }> = {
-  "356": { name: "India", flag: "🇮🇳" },
-  "604": { name: "Peru", flag: "🇵🇪" },
-  "504": { name: "Morocco", flag: "🇲🇦" },
-  "840": { name: "United States", flag: "🇺🇸" },
-  "528": { name: "Netherlands", flag: "🇳🇱" },
-  "710": { name: "South Africa", flag: "🇿🇦" },
-  "818": { name: "Egypt", flag: "🇪🇬" },
-  "792": { name: "Türkiye", flag: "🇹🇷" },
-  "784": { name: "UAE", flag: "🇦🇪" },
-  "643": { name: "Russia", flag: "🇷🇺" },
-  "156": { name: "China", flag: "🇨🇳" },
-  "764": { name: "Thailand", flag: "🇹🇭" },
-  "704": { name: "Vietnam", flag: "🇻🇳" },
-  "276": { name: "Germany", flag: "🇩🇪" },
+const ACTIVE_COUNTRIES: Record<string, { name: string; code: string }> = {
+  "356": { name: "India", code: "in" },
+  "604": { name: "Peru", code: "pe" },
+  "504": { name: "Morocco", code: "ma" },
+  "840": { name: "United States", code: "us" },
+  "528": { name: "Netherlands", code: "nl" },
+  "710": { name: "South Africa", code: "za" },
+  "818": { name: "Egypt", code: "eg" },
+  "792": { name: "Türkiye", code: "tr" },
+  "784": { name: "UAE", code: "ae" },
+  "643": { name: "Russia", code: "ru" },
+  "156": { name: "China", code: "cn" },
+  "764": { name: "Thailand", code: "th" },
+  "704": { name: "Vietnam", code: "vn" },
+  "276": { name: "Germany", code: "de" },
 };
 
 function projectPoint([lon, lat]: number[]): [number, number] {
@@ -98,7 +98,14 @@ export function RealWorldMap() {
                   : "text-[#0B1221]/85"
                 }`}
             >
-              <span className="text-base leading-none">{info.flag}</span>
+              <img
+                src={`https://flagcdn.com/w40/${info.code}.png`}
+                alt={`${info.name} flag`}
+                width={20}
+                height={14}
+                loading="lazy"
+                className="h-3.5 w-5 rounded-[2px] object-cover shrink-0 shadow-[0_0_0_1px_rgba(11,18,33,0.1)]"
+              />
               <span>{info.name}</span>
             </button>
           );

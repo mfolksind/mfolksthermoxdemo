@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { buttonVariants } from "@/components/ui/button";
@@ -24,12 +25,35 @@ const products = [
   {
     title: "Machinery & Plants",
     tag: "HVOF, arc spray & coating booths",
-    image: "/media/spray-process-cutout.png",
+    image: "/media/tank-coating.jpg",
     alt: "Industrial thermal spray gun and operator system",
   },
 ];
 
 export function ProductsSection() {
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = React.useState(false);
+
+  React.useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || paused) return;
+
+    const id = window.setInterval(() => {
+      if (window.innerWidth >= 768) return;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll <= 0) return;
+
+      const step = el.clientWidth * 0.84;
+      if (el.scrollLeft + step >= maxScroll - 8) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: step, behavior: "smooth" });
+      }
+    }, 3000);
+
+    return () => window.clearInterval(id);
+  }, [paused]);
+
   return (
     <section
       id="products"
@@ -100,7 +124,14 @@ export function ProductsSection() {
         </div>
 
         {/* Bottom 3 Product Cards */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          ref={scrollRef}
+          onTouchStart={() => setPaused(true)}
+          onTouchEnd={() => setPaused(false)}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="mt-14 flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth pb-2 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {products.map((product, idx) => (
             <motion.div
               key={product.title}
@@ -108,6 +139,7 @@ export function ProductsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
+              className="shrink-0 w-[82%] sm:w-[68%] md:w-auto snap-start"
             >
               <Card className="group relative h-48 overflow-hidden rounded-2xl bg-white/95 border border-border/80 shadow-sm hover:shadow-md hover:border-[#000080]/35 transition-all p-6 flex flex-col justify-between">
                 {/* Right-anchored product visual with clean left fade */}

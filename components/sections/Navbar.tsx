@@ -82,7 +82,7 @@ export function Navbar() {
           : "bg-transparent border-b border-transparent"
       )}
     >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between pl-2 pr-4 sm:pl-3 sm:pr-6 lg:pl-4 lg:pr-8">
         <BrandLogo variant={pastHero ? "light" : "dark"} />
 
         {/* Desktop Navigation */}
