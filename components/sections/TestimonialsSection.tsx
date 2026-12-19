@@ -1,13 +1,6 @@
 "use client";
 
 import { Eyebrow } from "@/components/brand/Eyebrow";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 
 const testimonials = [
   {
@@ -47,58 +40,58 @@ export function TestimonialsSection() {
       className="py-20 md:py-24 bg-[#F4F6F9] border-t border-border/60"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Carousel
-          opts={{
-            align: "start",
-            loop: true,
-          }}
-          className="w-full"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
-            <div>
-              <Eyebrow label="Client Stories" />
-              <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.08]">
-                <span className="text-[#0B1221]">Trusted by Industry </span>
-                <span className="text-[#000080]">Leaders.</span>
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <CarouselPrevious className="static translate-y-0 h-10 w-10 rounded-full border-[#000080]/25 bg-transparent text-[#0B1221] hover:bg-[#000080] hover:text-white" />
-              <CarouselNext className="static translate-y-0 h-10 w-10 rounded-full border-[#000080]/25 bg-transparent text-[#0B1221] hover:bg-[#000080] hover:text-white" />
-            </div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+          <div>
+            <Eyebrow label="Client Stories" />
+            <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.08]">
+              <span className="text-[#0B1221]">Trusted by Industry </span>
+              <span className="text-[#000080]">Leaders.</span>
+            </h2>
           </div>
+        </div>
 
-          <CarouselContent className="-ml-8">
-            {testimonials.map((item) => (
-              <CarouselItem
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-start pt-3">
+          {testimonials.map((item, idx) => {
+            const staggerClass =
+              idx % 4 === 1
+                ? "lg:mt-8"
+                : idx % 4 === 2
+                  ? "lg:mt-16"
+                  : idx % 4 === 3
+                    ? "lg:mt-24"
+                    : "";
+
+            return (
+              <div
                 key={item.name}
-                className="pl-8 basis-full md:basis-1/2 lg:basis-1/3"
+                className={`group relative rounded-3xl bg-white p-7 pt-9 border border-border/60 shadow-[0_8px_28px_rgba(11,18,33,0.04)] hover:bg-[#000080] hover:border-[#000080] hover:shadow-[0_20px_44px_rgba(0,0,128,0.18)] hover:-translate-y-1 transition-all duration-500 ease-out flex flex-col justify-between min-h-[280px] ${staggerClass}`}
               >
-                <div className="h-full border-l border-border pl-6 flex flex-col justify-between py-1">
-                  <div>
-                    <span className="block w-6 h-[2px] bg-[#189947] rounded-full mb-5" />
-                    <p className="text-base sm:text-lg leading-relaxed text-[#0B1221] font-medium">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </div>
+                {/* Overlapping top-left circular numbered badge */}
+                <span className="absolute -left-3 -top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#189947] text-xs font-bold text-white ring-4 ring-[#F4F6F9] shadow-sm group-hover:bg-white group-hover:text-[#000080] transition-colors duration-500 ease-out">
+                  0{idx + 1}.
+                </span>
 
-                  <div className="mt-7">
-                    <div className="text-sm font-bold text-[#0B1221]">
-                      {item.name}
-                    </div>
-                    <div className="text-xs text-[#4D5B6E] mt-0.5">
-                      {item.company} &middot;{" "}
-                      <span className="text-[#000080] font-semibold">
-                        {item.sector}
-                      </span>
-                    </div>
+                <div>
+                  <p className="text-base leading-relaxed text-[#0B1221] font-medium group-hover:text-white transition-colors duration-500 ease-out">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                </div>
+
+                <div className="mt-8 pt-4 border-t border-border/60 group-hover:border-white/20 transition-colors duration-500 ease-out">
+                  <div className="text-sm font-bold text-[#0B1221] group-hover:text-white transition-colors duration-500 ease-out">
+                    {item.name}
+                  </div>
+                  <div className="text-xs text-[#4D5B6E] mt-0.5 group-hover:text-white/80 transition-colors duration-500 ease-out">
+                    {item.company} &middot;{" "}
+                    <span className="text-[#000080] font-semibold group-hover:text-[#4ADE80] transition-colors duration-500 ease-out">
+                      {item.sector}
+                    </span>
                   </div>
                 </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
