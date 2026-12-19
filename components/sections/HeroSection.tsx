@@ -111,7 +111,7 @@ export function HeroSection() {
           className="pointer-events-none absolute top-0 left-0 h-[380px] w-[860px]"
           style={{
             background:
-              "radial-gradient(ellipse at 0% 0%, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.72) 34%, rgba(255,255,255,0.3) 58%, rgba(255,255,255,0) 78%)",
+              "radial-gradient(ellipse at 0% 0%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.55) 30%, rgba(255,255,255,0.2) 55%, rgba(255,255,255,0) 76%)",
           }}
         />
       </div>
