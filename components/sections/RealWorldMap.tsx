@@ -153,10 +153,21 @@ export function RealWorldMap() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#189947]" />
             Active Supply &amp; Partner Markets
           </span>
-          <span className="font-semibold text-[#000080]">
-            {hoveredId && ACTIVE_COUNTRIES[hoveredId]
-              ? `${ACTIVE_COUNTRIES[hoveredId].flag} ${ACTIVE_COUNTRIES[hoveredId].name} — Active Market`
-              : "ISO 9001 · ASTM Compliant Exports"}
+          <span className="font-semibold text-[#000080] inline-flex items-center gap-1.5">
+            {hoveredId && ACTIVE_COUNTRIES[hoveredId] ? (
+              <>
+                <img
+                  src={`https://flagcdn.com/w40/${ACTIVE_COUNTRIES[hoveredId].code}.png`}
+                  alt={`${ACTIVE_COUNTRIES[hoveredId].name} flag`}
+                  width={16}
+                  height={12}
+                  className="h-3 w-4 rounded-[2px] object-cover"
+                />
+                <span>{ACTIVE_COUNTRIES[hoveredId].name} — Active Market</span>
+              </>
+            ) : (
+              "ISO 9001 · ASTM Compliant Exports"
+            )}
           </span>
         </div>
       </div>
