@@ -18,17 +18,10 @@ export function GlobalPresenceSection() {
               <span className="text-[#0B1221]">Global Strength. </span>
               <span className="text-[#000080]">Lasting Impact.</span>
             </h2>
-            <p className="mt-4 text-base lg:text-lg leading-relaxed text-[#4D5B6E] max-w-xl">
-              Supplying coating plants and manufacturers across borders.
-            </p>
+
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="h-[2px] w-8 bg-[#189947] rounded-full shrink-0" />
-            <span className="text-xs font-bold tracking-[0.18em] uppercase text-[#000080]">
-              Built for Tough Environments
-            </span>
-          </div>
+
         </div>
 
         {/* Real Political World Map */}
