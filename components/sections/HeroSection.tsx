@@ -5,87 +5,89 @@ import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function HeroSection() {
-  const videoARef = React.useRef<HTMLVideoElement>(null);
-  const videoBRef = React.useRef<HTMLVideoElement>(null);
-  const [activeLayer, setActiveLayer] = React.useState<"A" | "B">("A");
-  const activeLayerRef = React.useRef<"A" | "B">("A");
-  const crossfadingRef = React.useRef(false);
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = React.useState(false);
 
   React.useEffect(() => {
-    const videoA = videoARef.current;
-    const videoB = videoBRef.current;
-    if (!videoA || !videoB) return;
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!section || !video) return;
 
-    const applySpeed = (video: HTMLVideoElement) => {
-      video.playbackRate = 1.5;
-    };
+    let mounted = true;
+    let isIntersecting = true;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const startCrossfade = (current: HTMLVideoElement, next: HTMLVideoElement, nextLayer: "A" | "B") => {
-      if (crossfadingRef.current) return;
-      if (!current.duration || Number.isNaN(current.duration)) return;
-
-      const remaining = current.duration - current.currentTime;
-      if (remaining <= 1.8) {
-        crossfadingRef.current = true;
-        activeLayerRef.current = nextLayer;
-        next.currentTime = 0;
-        applySpeed(next);
-        next.play().catch(() => {});
-        setActiveLayer(nextLayer);
-
-        window.setTimeout(() => {
-          current.pause();
-          current.currentTime = 0;
-          crossfadingRef.current = false;
-        }, 1250);
+    const safePlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch((err: unknown) => {
+          if (err instanceof DOMException && err.name === "AbortError") return;
+        });
       }
     };
 
-    const onTimeA = () => {
-      if (activeLayerRef.current === "A") startCrossfade(videoA, videoB, "B");
-    };
-    const onTimeB = () => {
-      if (activeLayerRef.current === "B") startCrossfade(videoB, videoA, "A");
+    const onCanPlay = () => {
+      if (mounted) setReady(true);
     };
 
-    applySpeed(videoA);
-    applySpeed(videoB);
-    videoA.play().catch(() => {});
+    if (video.readyState >= 3) {
+      setReady(true);
+    } else {
+      video.addEventListener("canplay", onCanPlay, { once: true });
+    }
 
-    videoA.addEventListener("timeupdate", onTimeA);
-    videoB.addEventListener("timeupdate", onTimeB);
+    const syncPlayback = () => {
+      if (!mounted) return;
+      if (reducedMotion || !isIntersecting || document.hidden) {
+        video.pause();
+      } else {
+        safePlay();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isIntersecting = Boolean(entry?.isIntersecting);
+        syncPlayback();
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(section);
+
+    document.addEventListener("visibilitychange", syncPlayback);
+    syncPlayback();
 
     return () => {
-      videoA.removeEventListener("timeupdate", onTimeA);
-      videoB.removeEventListener("timeupdate", onTimeB);
+      mounted = false;
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+      video.removeEventListener("canplay", onCanPlay);
+      video.pause();
     };
   }, []);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden flex flex-col justify-end pb-10 md:pb-14 pt-28 bg-[#0B1221]">
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen w-full overflow-hidden flex flex-col justify-end pb-10 md:pb-14 pt-28 bg-[#0B1221]"
+    >
       {/* Full-bleed smooth background video */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
-          ref={videoARef}
+          ref={videoRef}
+          autoPlay
+          loop
           muted
           playsInline
           preload="auto"
-          className={`absolute inset-0 h-full w-full object-cover object-center scale-[1.12] origin-top-left brightness-[0.95] contrast-[1.06] saturate-[1.05] transition-opacity duration-[1200ms] ease-in-out ${
-            activeLayer === "A" ? "opacity-100" : "opacity-0"
+          disablePictureInPicture
+          poster="/media/shaft-coating.jpg"
+          className={`h-full w-full object-cover object-center brightness-[0.95] contrast-[1.06] saturate-[1.05] transition-opacity duration-500 ease-out ${
+            ready ? "opacity-100" : "opacity-0"
           }`}
         >
-          <source src="/media/trimmed_018f050589524ccdbad7d106595a8758.mp4" type="video/mp4" />
-        </video>
-        <video
-          ref={videoBRef}
-          muted
-          playsInline
-          preload="auto"
-          className={`absolute inset-0 h-full w-full object-cover object-center scale-[1.12] origin-top-left brightness-[0.95] contrast-[1.06] saturate-[1.05] transition-opacity duration-[1200ms] ease-in-out ${
-            activeLayer === "B" ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <source src="/media/trimmed_018f050589524ccdbad7d106595a8758.mp4" type="video/mp4" />
+          <source src="/media/Website video.mp4" type="video/mp4" />
         </video>
 
         {/* Smooth atmospheric dark gradient overlay */}
@@ -106,10 +108,10 @@ export function HeroSection() {
         {/* Soft top-left white shade so the navbar logo stays clearly visible */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 h-[340px] w-[640px]"
+          className="pointer-events-none absolute top-0 left-0 h-[380px] w-[860px]"
           style={{
             background:
-              "radial-gradient(ellipse at 0% 0%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.42) 25%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0) 72%)",
+              "radial-gradient(ellipse at 0% 0%, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.72) 34%, rgba(255,255,255,0.3) 58%, rgba(255,255,255,0) 78%)",
           }}
         />
       </div>
@@ -158,8 +160,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="text-base sm:text-lg leading-relaxed text-white/90 max-w-xl font-normal"
           >
-            Thermal spray coatings and alloys that keep industrial machinery
-            running longer across power, marine, and aerospace plants.
+            From global infrastructure to critical industrial operations, we support the industries that keep the world moving with thermal spray technologies, specialised materials and equipment.
           </motion.p>
 
           {/* CTAs */}

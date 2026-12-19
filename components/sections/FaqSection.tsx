@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 const faqs = [
   {
     id: "moq",
-    question: "What are your minimum order quantities?",
+    question: "Do you serve international customers?",
     answer:
-      "Wires ship on 15 kg spools or 250 kg drums starting at 100 kg per grade. Powders come in 5 kg and 25 kg sealed pails.",
+      "Yes. We welcome enquiries from domestic and international customers seeking thermal spray equipment, materials and industrial solutions..",
   },
   {
     id: "certs",
@@ -41,7 +41,7 @@ const faqs = [
     id: "lead-time",
     question: "How fast do you ship?",
     answer:
-      "Stocked wires and powders ship in 3 to 5 business days. Custom alloys and full plant setups take 4 to 8 weeks.",
+      "In-stock products are dispatched within 24 hours.",
   },
 ];
 

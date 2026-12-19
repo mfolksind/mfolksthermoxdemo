@@ -12,7 +12,7 @@ import { OrbitalArc } from "@/components/brand/OrbitalArc";
 const products = [
   {
     title: "Thermal Spray Wires",
-    tag: "Zinc, Aluminum, NiCr & custom alloys",
+    tag: "Aluminum, Zinc , Copper, and SS",
     image: "/media/shaft-coating.jpg",
     alt: "High-precision thermal spray wire coating on industrial shaft",
   },
@@ -80,9 +80,7 @@ export function ProductsSection() {
               <span className="text-[#000080]">Products</span>
             </h2>
             <p className="mt-5 text-base lg:text-lg leading-relaxed text-[#4D5B6E] max-w-md">
-              Wires, powders, and spray systems built for heavy wear, heat, and
-              corrosion.
-            </p>
+              Advanced materials and equipment for industrial surface protection            </p>
 
             <div className="mt-8">
               <a

@@ -14,38 +14,38 @@ type Slide = {
 const slides: Slide[] = [
   {
     tag: "Spray Wires",
-    title: "Thermal Spray Wires",
-    text: "Zinc, aluminium, Zn-Al, NiCr and stainless wires on precision spools and drums for arc and flame spray.",
+    title: "POWER GENERATION",
+    text: "Specialised coating materials and technologies for protecting critical components exposed to heat, wear and demanding operating conditions.",
     media: { type: "image", src: "/media/shaft-coating.jpg" },
   },
   {
     tag: "Spray Powders",
-    title: "Thermal Spray Powders",
-    text: "Carbide, ceramic and metal powders for HVOF and plasma coatings that handle heavy wear and heat.",
+    title: "Steel & Metal Processing ",
+    text: "Thermal spray technologies and specialised materials for components exposed to friction, abrasion, heat and continuous operation.",
     media: { type: "image", src: "/media/interior-coating.jpg" },
   },
   {
     tag: "Machinery",
-    title: "Spray Guns & Equipment",
-    text: "Arc spray and HVOF guns, consoles and feeders, set up and tuned for your coating line.",
+    title: "Oil, Gas & Petrochemical ",
+    text: "Surface protection materials and thermal spray equipment for pipelines, processing facilities and industrial components",
     media: { type: "image", src: "/media/spray-process-cutout.png", contain: true },
   },
   {
     tag: "Turnkey Plants",
-    title: "Complete Coating Plants",
-    text: "Spray booths, dust collection, robotics and operator training, delivered as one working setup.",
-    media: { type: "image", src: "/media/booth-coating.png" },
+    title: "CEMENT & MINING ",
+    text: "Coating materials and equipment for industrial components operating in abrasive, high-impact and demanding environments.",
+    media: { type: "image", src: "/media/interior-coating.jpg" },
   },
   {
     tag: "Marine & Offshore",
     title: "Hull & Marine Protection",
-    text: "Zinc and aluminium thermal spray coatings engineered for long-term saltwater corrosion resistance.",
+    text: "Thermal spray materials and equipment for corrosion protection of ships, offshore structures and marine assets.",
     media: { type: "image", src: "/media/marine-coating.jpg" },
   },
   {
     tag: "Heavy Infrastructure",
-    title: "Storage Tanks & Structures",
-    text: "On-site protective coatings for large industrial vessels, towers and steel infrastructure.",
+    title: "AEROSPACE & ENGINEERING",
+    text: "Advanced thermal spray materials and technologies for specialised components requiring precision surface protection and performance.",
     media: { type: "image", src: "/media/tank-coating.jpg" },
   },
 ];
@@ -132,9 +132,9 @@ export function SolutionsStackSection() {
             </span>
           </div>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-[#0B1221]">
-            Coatings, Materials &amp; Machines
+            Driving Industrial Performance
             <br className="hidden sm:block" />{" "}
-            <span className="text-[#000080]">for Heavy Industry</span>
+            <span className="text-[#000080]">Through Surface Engineering</span>
           </h2>
         </div>
       </div>
@@ -178,9 +178,8 @@ export function SolutionsStackSection() {
               }}
               transition={{ duration: 0.9, ease: EASE }}
               onClick={() => !isCenter && setActive(i)}
-              className={`absolute left-1/2 top-0 h-full w-[86%] sm:w-[72%] lg:w-[62%] -ml-[43%] sm:-ml-[36%] lg:-ml-[31%] overflow-hidden rounded-[28px] shadow-[0_30px_60px_rgba(11,18,33,0.18)] ${
-                isCenter ? "" : "cursor-pointer"
-              }`}
+              className={`absolute left-1/2 top-0 h-full w-[86%] sm:w-[72%] lg:w-[62%] -ml-[43%] sm:-ml-[36%] lg:-ml-[31%] overflow-hidden rounded-[28px] shadow-[0_30px_60px_rgba(11,18,33,0.18)] ${isCenter ? "" : "cursor-pointer"
+                }`}
             >
               <Media slide={slide} active={isCenter} />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0B1221]/10 to-[#0B1221]/35" />
@@ -234,9 +233,8 @@ export function SolutionsStackSection() {
             type="button"
             aria-label={`Show ${s.title}`}
             onClick={() => setActive(i)}
-            className={`h-2 rounded-full transition-all duration-500 ${
-              i === active ? "w-8 bg-[#189947]" : "w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]"
-            }`}
+            className={`h-2 rounded-full transition-all duration-500 ${i === active ? "w-8 bg-[#189947]" : "w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]"
+              }`}
           />
         ))}
       </div>

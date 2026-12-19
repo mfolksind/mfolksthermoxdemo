@@ -175,9 +175,7 @@ export function WhoWeAreSection() {
             </h2>
 
             <p className="mt-5 text-base leading-relaxed text-[#4D5B6E] max-w-md">
-              MFOLKS | THERMOX manufactures thermal spray wires, powders, and
-              coating systems trusted by workshops and heavy plants across the
-              globe.
+              MFOLKS |MFOLKS Thermox specialises in thermal spray technologies, coating materials and industrial equipment, offering a comprehensive portfolio of wires, powders, spray guns, machinery and spare parts to meet the evolving requirements of industrial surface protection.
             </p>
           </motion.div>
 
@@ -211,8 +209,7 @@ export function WhoWeAreSection() {
                   <span className="h-2 w-2 rounded-full bg-[#189947]" />
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-[#4D5B6E]">
-                  A world where critical machinery runs longer without premature
-                  wear or corrosion downtime.
+                  To set global benchmarks in metallising and surface engineering, earning worldwide trust through excellence, innovation and lasting industrial value.
                 </p>
               </div>
 
@@ -241,8 +238,7 @@ export function WhoWeAreSection() {
                   <span className="h-2 w-2 rounded-full bg-[#189947]" />
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-[#4D5B6E]">
-                  To make sourcing certified thermal spray alloys and coating
-                  equipment simple, reliable, and fast.
+                  To provide industries with reliable, high-quality metallising solutions at competitive prices, making advanced technologies and materials accessible without compromising on quality or performance
                 </p>
               </div>
             </div>

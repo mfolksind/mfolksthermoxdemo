@@ -13,8 +13,8 @@ export function BrandLogo({ className }: BrandLogoProps) {
       aria-label="MFOLKS Home"
     >
       <img
-        src="/media/mfolks-logo.png"
-        alt="MFOLKS"
+        src="/media/mfolks-thermox-logo.png"
+        alt="MFOLKS Thermox"
         className="h-9 md:h-10 w-auto object-contain"
       />
     </a>

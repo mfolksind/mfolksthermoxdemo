@@ -39,8 +39,7 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <BrandLogo variant="dark" />
             <p className="text-sm leading-relaxed text-slate-300 max-w-xs">
-              Thermal spray wires, powders, and coating equipment trusted by
-              workshops and plants worldwide.
+              Your trusted partner for thermal spray materials, equipment and surface protection solutions.
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a
@@ -157,15 +156,15 @@ export function Footer() {
             <div className="mt-6 space-y-2.5 text-sm text-slate-300">
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-[#189947] shrink-0" />
-                <span>sales@mfolksthermox.com</span>
+                <span>info@mfolks.com</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-[#189947] shrink-0" />
-                <span>+91 22 4890 7200</span>
+                <span>+91-9711826427</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 text-[#189947] shrink-0" />
-                <span>Industrial Estate, Phase II, India</span>
+                <span>801-802, KLJ Tower Pitampura, New Delhi-110034, India</span>
               </div>
             </div>
           </div>
