@@ -108,7 +108,7 @@ export function SolutionsStackSection() {
   React.useEffect(() => {
     if (paused) return;
     const id = window.setInterval(() => {
-      setActive((a) => (a - 1 + total) % total);
+      setActive((a) => (a + 1) % total);
     }, INTERVAL);
     return () => window.clearInterval(id);
   }, [paused, total]);

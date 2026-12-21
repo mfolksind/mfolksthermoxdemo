@@ -177,7 +177,10 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
       const user = getStoredUser();
       const RazorpayCtor = (
         window as unknown as {
-          Razorpay: new (opts: Record<string, unknown>) => { open: () => void };
+          Razorpay: new (opts: Record<string, unknown>) => {
+            open: () => void;
+            on: (event: string, cb: (res: { error?: { description?: string } }) => void) => void;
+          };
         }
       ).Razorpay;
 
@@ -191,6 +194,11 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
         prefill: {
           name: user?.name || "",
           email: user?.email || "",
+        },
+        modal: {
+          ondismiss: () => {
+            setStatusMsg("Payment cancelled. Your order was not completed.");
+          },
         },
         handler: async (response: {
           razorpay_order_id: string;
@@ -213,6 +221,11 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
             );
           }
         },
+      });
+      rzp.on("payment.failed", (resp) => {
+        setStatusMsg(
+          resp?.error?.description || "Payment failed. Please try again."
+        );
       });
       rzp.open();
     } catch (err) {

@@ -8,7 +8,7 @@ interface BrandLogoProps {
 export function BrandLogo({ className }: BrandLogoProps) {
   return (
     <a
-      href="#"
+      href="/"
       className={cn("inline-flex items-center focus:outline-none", className)}
       aria-label="MFOLKS Home"
     >
