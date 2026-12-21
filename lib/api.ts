@@ -26,6 +26,8 @@ export interface ApiProduct {
   description?: string;
   shortDescription?: string;
   price?: number;
+  stock?: number;
+  unit?: string;
   images?: string[];
   thumbnail?: string;
   category?: { _id: string; name: string } | string;
