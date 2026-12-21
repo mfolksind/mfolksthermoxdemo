@@ -15,18 +15,21 @@ const products = [
     tag: "Aluminum, Zinc , Copper, and SS",
     image: "/media/shaft-coating.jpg",
     alt: "High-precision thermal spray wire coating on industrial shaft",
+    href: "/products?search=wire",
   },
   {
     title: "Thermal Spray Powders",
     tag: "Carbides, ceramics & metal powders",
     image: "/media/interior-coating.jpg",
     alt: "Internal bore thermal spray powder coating process",
+    href: "/products?search=powder",
   },
   {
-    title: "Machinery & Plants",
+    title: "Guns & Accessories",
     tag: "HVOF, arc spray & coating booths",
     image: "/media/tank-coating.jpg",
     alt: "Industrial thermal spray gun and operator system",
+    href: "/products?search=gun",
   },
 ];
 
@@ -84,7 +87,7 @@ export function ProductsSection() {
 
             <div className="mt-8">
               <a
-                href="#contact"
+                href="/products"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
                   "rounded-full border-[#000080] text-[#0B1221] hover:bg-[#000080] hover:text-white px-7 h-12 font-semibold group transition-colors"
@@ -168,7 +171,7 @@ export function ProductsSection() {
                 </div>
 
                 <a
-                  href="#contact"
+                  href={product.href}
                   aria-label={`View ${product.title}`}
                   className="relative z-10 w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-[#0B1221] group-hover:bg-[#189947] group-hover:border-[#189947] group-hover:text-white transition-colors"
                 >
@@ -182,7 +185,7 @@ export function ProductsSection() {
         {/* Bottom Right Explore More Link */}
         <div className="mt-6 flex justify-end">
           <a
-            href="#contact"
+            href="/products"
             className="inline-flex items-center gap-3 text-sm font-semibold text-[#0B1221] hover:text-[#000080] group transition-colors"
           >
             <span>Explore More</span>

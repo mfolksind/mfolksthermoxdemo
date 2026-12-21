@@ -120,12 +120,12 @@ export function RealWorldMap() {
           role="img"
           aria-label="THERMOX global presence world map"
         >
-          {countries.map((c) => {
+          {countries.map((c, idx) => {
             const isActive = Boolean(ACTIVE_COUNTRIES[c.id]);
             const isHovered = hoveredId === c.id;
             return (
               <path
-                key={c.id}
+                key={`${c.id}-${idx}`}
                 d={c.d}
                 onMouseEnter={() => isActive && setHoveredId(c.id)}
                 onMouseLeave={() => setHoveredId(null)}

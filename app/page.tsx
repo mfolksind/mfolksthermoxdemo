@@ -7,6 +7,7 @@ import { GlobalPresenceSection } from "@/components/sections/GlobalPresenceSecti
 import { CustomersSection } from "@/components/sections/CustomersSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { MediaCoverageSection } from "@/components/sections/MediaCoverageSection";
 import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
         <CustomersSection />
         <TestimonialsSection />
         <FaqSection />
+        <MediaCoverageSection />
       </main>
       <Footer />
     </div>

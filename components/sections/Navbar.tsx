@@ -1,8 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Menu, ArrowUpRight } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, ArrowUpRight, User, ShoppingCart } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { AuthModal } from "@/components/auth/AuthModal";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { getStoredUser, type ApiUser } from "@/lib/api";
 import { buttonVariants } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -26,19 +30,19 @@ const productLinks = [
   {
     title: "Thermal Spray Wires",
     spec: "Zinc, Aluminum, NiCr & custom alloys",
-    href: "#products",
+    href: "/products",
     image: "/media/shaft-coating.jpg",
   },
   {
     title: "Thermal Spray Powders",
     spec: "Carbides, ceramics & metal powders",
-    href: "#products",
+    href: "/products",
     image: "/media/interior-coating.jpg",
   },
   {
     title: "Machinery & Plants",
     spec: "HVOF, arc spray & coating booths",
-    href: "#products",
+    href: "/products",
     image: "/media/operator-cutout.png",
   },
 ];
@@ -51,8 +55,22 @@ const navLinks = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [pastHero, setPastHero] = React.useState(false);
   const [open, setOpen] = React.useState(false);
+  const [authOpen, setAuthOpen] = React.useState(false);
+  const [cartOpen, setCartOpen] = React.useState(false);
+  const [user, setUser] = React.useState<ApiUser | null>(null);
+
+  const solidNav = !isHome || pastHero;
+
+  React.useEffect(() => {
+    setUser(getStoredUser());
+    const openCart = () => setCartOpen(true);
+    window.addEventListener("thermox:open-cart", openCart);
+    return () => window.removeEventListener("thermox:open-cart", openCart);
+  }, []);
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -68,22 +86,23 @@ export function Navbar() {
   const linkClass = cn(
     navigationMenuTriggerStyle(),
     "bg-transparent text-sm font-medium transition-colors",
-    pastHero
+    solidNav
       ? "text-[#0B1221] hover:text-[#000080] hover:bg-[#E9EEF4]/60"
       : "text-white/90 hover:text-white hover:bg-white/10"
   );
 
   return (
-    <header
+    <>
+      <header
       className={cn(
         "fixed top-0 inset-x-0 z-50 h-20 w-full transition-all duration-300",
-        pastHero
+        solidNav
           ? "bg-white/95 backdrop-blur-md border-b border-border/70 shadow-[0_2px_16px_rgba(11,18,33,0.05)]"
           : "bg-transparent border-b border-transparent"
       )}
     >
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between pl-2 pr-4 sm:pl-3 sm:pr-6 lg:pl-4 lg:pr-8">
-        <BrandLogo variant={pastHero ? "light" : "dark"} />
+        <BrandLogo variant={solidNav ? "light" : "dark"} />
 
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center">
@@ -99,7 +118,7 @@ export function Navbar() {
                 <NavigationMenuTrigger
                   className={cn(
                     "bg-transparent text-sm font-medium transition-colors",
-                    pastHero
+                    solidNav
                       ? "text-[#0B1221] hover:text-[#000080] hover:bg-[#E9EEF4]/60 data-[state=open]:bg-[#E9EEF4]/60"
                       : "text-white/90 hover:text-white hover:bg-white/10 data-[state=open]:bg-white/10"
                   )}
@@ -150,12 +169,42 @@ export function Navbar() {
 
         {/* Desktop CTA + Mobile Drawer */}
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            aria-label="Shopping Cart"
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "icon" }),
+              "hidden sm:inline-flex rounded-full transition-colors",
+              solidNav
+                ? "text-[#0B1221] hover:bg-[#E9EEF4]"
+                : "text-white/90 hover:bg-white/10 hover:text-white"
+            )}
+          >
+            <ShoppingCart className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setAuthOpen(true)}
+            className={cn(
+              buttonVariants({ variant: "ghost" }),
+              "hidden sm:inline-flex items-center gap-2 rounded-full px-4 h-10 text-sm font-medium transition-colors",
+              solidNav
+                ? "text-[#0B1221] hover:bg-[#E9EEF4]"
+                : "text-white/90 hover:bg-white/10 hover:text-white"
+            )}
+          >
+            <User className="h-4 w-4" />
+            <span>{user ? user.name.split(" ")[0] : "Sign In"}</span>
+          </button>
+
           <a
             href="#contact"
             className={cn(
               buttonVariants({ variant: "outline" }),
               "hidden sm:inline-flex rounded-full px-6 h-10 font-semibold transition-colors",
-              pastHero
+              solidNav
                 ? "border-[#000080] text-[#000080] hover:bg-[#000080] hover:text-white"
                 : "border-white/60 bg-white/10 text-white hover:bg-white hover:text-[#0B1221]"
             )}
@@ -169,7 +218,7 @@ export function Navbar() {
               className={cn(
                 buttonVariants({ variant: "ghost", size: "icon" }),
                 "lg:hidden transition-colors",
-                pastHero
+                solidNav
                   ? "text-[#0B1221] hover:bg-[#E9EEF4]"
                   : "text-white hover:bg-white/15"
               )}
@@ -217,5 +266,13 @@ export function Navbar() {
         </div>
       </div>
     </header>
+
+    <AuthModal
+      open={authOpen}
+      onClose={() => setAuthOpen(false)}
+      onAuthChange={setUser}
+    />
+    <CartDrawer open={cartOpen} onOpenChange={setCartOpen} />
+    </>
   );
 }

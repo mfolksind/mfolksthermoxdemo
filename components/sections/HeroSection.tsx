@@ -171,7 +171,7 @@ export function HeroSection() {
             className="mt-8 flex flex-wrap items-center gap-4"
           >
             <a
-              href="#products"
+              href="/products"
               className="inline-flex items-center gap-3.5 rounded-full bg-white text-[#0B1221] pl-6 pr-2 py-2 font-semibold text-sm sm:text-base shadow-lg hover:bg-slate-100 transition-all group"
             >
               <span>Explore Products</span>
