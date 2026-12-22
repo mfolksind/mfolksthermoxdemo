@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ChevronRight, Star, Minus, Plus } from "lucide-react";
+import { ChevronRight, Star, Minus, Plus, CheckCircle2, FileText, Download } from "lucide-react";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { AuthModal } from "@/components/auth/AuthModal";
@@ -14,6 +14,7 @@ import {
   getProductReviews,
   createProductReview,
   addToCart,
+  submitLead,
   getStoredUser,
   getStoredToken,
   resolveMediaUrl,
@@ -38,6 +39,14 @@ function ProductDetailContent() {
   const [selectedUnit, setSelectedUnit] = React.useState<string>("");
   const [cartMsg, setCartMsg] = React.useState("");
   const [addingCart, setAddingCart] = React.useState(false);
+  const [showQueryForm, setShowQueryForm] = React.useState(false);
+  const [queryName, setQueryName] = React.useState("");
+  const [queryEmail, setQueryEmail] = React.useState("");
+  const [queryPhone, setQueryPhone] = React.useState("");
+  const [queryCity, setQueryCity] = React.useState("");
+  const [queryMsg, setQueryMsg] = React.useState("");
+  const [queryStatus, setQueryStatus] = React.useState("");
+  const [sendingQuery, setSendingQuery] = React.useState(false);
   const [zoomPos, setZoomPos] = React.useState({ x: 50, y: 50 });
   const [zooming, setZooming] = React.useState(false);
   const [user, setUser] = React.useState<ApiUser | null>(null);
@@ -49,7 +58,12 @@ function ProductDetailContent() {
   const [submitting, setSubmitting] = React.useState(false);
 
   React.useEffect(() => {
-    setUser(getStoredUser());
+    const u = getStoredUser();
+    setUser(u);
+    if (u) {
+      setQueryName(u.name || "");
+      setQueryEmail(u.email || "");
+    }
   }, []);
 
   React.useEffect(() => {
@@ -124,12 +138,23 @@ function ProductDetailContent() {
       setAddingCart(false);
     }
   };
+  const parentProduct = (
+    product as {
+      product?: {
+        name?: string;
+        compatibilityPoints?: string[];
+        documents?: { _id?: string; title: string; url: string; type?: string }[];
+      };
+    } | null
+  )?.product;
   const displayName =
-    (product as { product?: { name?: string } } | null)?.product?.name ||
+    parentProduct?.name ||
     product?.name ||
     activeItem?.name ||
     activeItem?.variantName ||
     "Product Details";
+  const compatibilityPoints = parentProduct?.compatibilityPoints || [];
+  const documents = parentProduct?.documents || [];
   const avgRating =
     reviews.length > 0
       ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)
@@ -150,6 +175,28 @@ function ProductDetailContent() {
       return true;
     });
   }, [product, related, id]);
+
+  const handleQuerySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSendingQuery(true);
+    setQueryStatus("");
+    try {
+      await submitLead({
+        name: queryName,
+        email: queryEmail,
+        phone: queryPhone,
+        city: queryCity,
+        message: `[Product Query: ${displayName}${activeItem?.variantName ? ` (${activeItem.variantName})` : ""}] ${queryMsg}`,
+      });
+      setQueryMsg("");
+      setQueryStatus("Query submitted! Our team will contact you shortly.");
+      setShowQueryForm(false);
+    } catch (err) {
+      setQueryStatus(err instanceof Error ? err.message : "Could not submit query");
+    } finally {
+      setSendingQuery(false);
+    }
+  };
 
   const handleReviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -415,6 +462,84 @@ function ProductDetailContent() {
                       {cartMsg}
                     </p>
                   )}
+
+                  {/* Raise a Query for this Product */}
+                  <div className="mt-5 pt-4 border-t border-border/60">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowQueryForm((v) => !v);
+                        setQueryStatus("");
+                      }}
+                      className="text-xs font-semibold text-[#000080] hover:underline"
+                    >
+                      {showQueryForm
+                        ? "Close Query Form"
+                        : "Have a question? Raise a Query for this product →"}
+                    </button>
+
+                    {queryStatus && (
+                      <p className="mt-2 text-xs font-medium text-[#189947]">
+                        {queryStatus}
+                      </p>
+                    )}
+
+                    {showQueryForm && (
+                      <form
+                        onSubmit={handleQuerySubmit}
+                        className="mt-3 space-y-2.5 rounded-2xl border border-border/70 bg-[#F9FAFB] p-4"
+                      >
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <input
+                            required
+                            placeholder="Your Name"
+                            value={queryName}
+                            onChange={(e) => setQueryName(e.target.value)}
+                            className="rounded-xl border border-border bg-white px-3 py-2 text-xs"
+                          />
+                          <input
+                            required
+                            type="email"
+                            placeholder="Email"
+                            value={queryEmail}
+                            onChange={(e) => setQueryEmail(e.target.value)}
+                            className="rounded-xl border border-border bg-white px-3 py-2 text-xs"
+                          />
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <input
+                            required
+                            placeholder="WhatsApp / Phone"
+                            value={queryPhone}
+                            onChange={(e) => setQueryPhone(e.target.value)}
+                            className="rounded-xl border border-border bg-white px-3 py-2 text-xs"
+                          />
+                          <input
+                            required
+                            placeholder="City"
+                            value={queryCity}
+                            onChange={(e) => setQueryCity(e.target.value)}
+                            className="rounded-xl border border-border bg-white px-3 py-2 text-xs"
+                          />
+                        </div>
+                        <textarea
+                          required
+                          rows={2}
+                          placeholder={`Ask about ${displayName} (specs, bulk pricing, lead time)...`}
+                          value={queryMsg}
+                          onChange={(e) => setQueryMsg(e.target.value)}
+                          className="w-full rounded-xl border border-border bg-white px-3 py-2 text-xs"
+                        />
+                        <button
+                          type="submit"
+                          disabled={sendingQuery}
+                          className="rounded-full bg-[#000080] px-5 py-2 text-xs font-semibold text-white hover:bg-[#189947] transition-colors disabled:opacity-50"
+                        >
+                          {sendingQuery ? "Sending..." : "Submit Query"}
+                        </button>
+                      </form>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -432,6 +557,70 @@ function ProductDetailContent() {
                       __html: activeItem.description || product?.description || "",
                     }}
                   />
+                </section>
+              )}
+
+              {/* COMPATIBILITY POINTS & WHY THERMOX */}
+              {compatibilityPoints.length > 0 && (
+                <section className="mt-8 rounded-2xl border border-border/80 overflow-hidden">
+                  <div className="bg-[#F4F6F9] px-6 py-3.5 border-b border-border/70">
+                    <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#0B1221]">
+                      Why THERMOX &amp; Key Compatibility
+                    </h2>
+                  </div>
+                  <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {compatibilityPoints.map((point, idx) => {
+                      const colonIdx = point.indexOf(":");
+                      const label = colonIdx > 0 ? point.slice(0, colonIdx).trim() : "";
+                      const body = colonIdx > 0 ? point.slice(colonIdx + 1).trim() : point;
+                      return (
+                        <div
+                          key={idx}
+                          className="flex items-start gap-3 rounded-xl border border-border/60 bg-[#F9FAFB] p-4"
+                        >
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#189947] mt-0.5" />
+                          <div className="text-xs sm:text-sm text-[#4D5B6E] leading-relaxed">
+                            {label && (
+                              <span className="font-bold text-[#0B1221] mr-1">
+                                {label}:
+                              </span>
+                            )}
+                            <span>{body}</span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {/* TECHNICAL DATA SHEETS (PDF) */}
+              {documents.length > 0 && (
+                <section className="mt-8 rounded-2xl border border-border/80 overflow-hidden">
+                  <div className="bg-[#F4F6F9] px-6 py-3.5 border-b border-border/70">
+                    <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#0B1221]">
+                      Technical Data Sheets
+                    </h2>
+                  </div>
+                  <div className="p-6 flex flex-wrap gap-3">
+                    {documents.map((doc, idx) => (
+                      <a
+                        key={doc._id || idx}
+                        href={resolveMediaUrl(doc.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        download
+                        className="inline-flex items-center gap-3 rounded-xl border border-border bg-[#F9FAFB] px-4 py-3 text-xs sm:text-sm font-semibold text-[#0B1221] hover:border-[#000080] hover:text-[#000080] transition-colors"
+                      >
+                        <FileText className="h-4 w-4 text-[#189947]" />
+                        <span>{doc.title || "Technical Data Sheet"}</span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#000080]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#000080]">
+                          <Download className="h-3 w-3" />
+                          {doc.type || "PDF"}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
                 </section>
               )}
 

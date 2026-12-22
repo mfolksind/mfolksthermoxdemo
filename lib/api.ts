@@ -628,11 +628,22 @@ export async function submitLead(payload: {
   name: string;
   email: string;
   phone?: string;
+  city?: string;
   company?: string;
+  subject?: string;
   message: string;
 }) {
   return apiFetch<{ message?: string }>("/leads", {
     method: "POST",
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      fullName: payload.name,
+      email: payload.email,
+      whatsappNumber: payload.phone?.trim() || "0000000000",
+      city: payload.city?.trim() || "India",
+      company: payload.company,
+      subject: payload.subject || "Product Query",
+      message: payload.message,
+      source: "website",
+    }),
   });
 }
