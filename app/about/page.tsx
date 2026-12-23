@@ -79,7 +79,7 @@ export default function AboutPage() {
       <Navbar />
       <main className="flex-1 pt-20">
         {/* Who We Are */}
-        <section className="relative overflow-hidden min-h-[460px] md:min-h-[calc(100vh-5rem)] flex items-end md:items-center py-12 md:py-16 bg-[#0B1221] text-white">
+        {/* <section className="relative overflow-hidden min-h-[460px] md:min-h-[calc(100vh-5rem)] flex items-end md:items-center py-12 md:py-16 bg-[#0B1221] text-white">
           <img
             src="/media/about-hero-bg.jpg"
             alt="Thermal spray coating on industrial gear shaft"
@@ -120,7 +120,7 @@ export default function AboutPage() {
               </div>
             </motion.div>
           </div>
-        </section>
+        </section> */}
 
         {/* The MFOLKS Ecosystem (Animated SVG Particles) */}
         <section className="py-16 md:py-24 bg-[#F4F6F9] border-b border-border/60">
@@ -289,9 +289,8 @@ export default function AboutPage() {
               {principles.map((p, idx) => (
                 <div
                   key={p.num}
-                  className={`group rounded-3xl bg-white p-7 border border-border/70 hover:bg-[#000080] hover:border-[#000080] transition-all duration-500 ${
-                    idx % 2 === 1 ? "lg:mt-6" : ""
-                  }`}
+                  className={`group rounded-3xl bg-white p-7 border border-border/70 hover:bg-[#000080] hover:border-[#000080] transition-all duration-500 ${idx % 2 === 1 ? "lg:mt-6" : ""
+                    }`}
                 >
                   <div className="font-heading text-4xl font-black text-[#189947] group-hover:text-white transition-colors">
                     {p.num}
@@ -325,9 +324,8 @@ export default function AboutPage() {
                     key={ind.num}
                     onMouseEnter={() => setActiveInd(idx)}
                     onClick={() => setActiveInd(idx)}
-                    className={`relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-500 flex flex-col justify-end p-6 text-white ${
-                      isOpen ? "md:flex-[4] min-h-[260px]" : "md:flex-[1] min-h-[100px]"
-                    }`}
+                    className={`relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-500 flex flex-col justify-end p-6 text-white ${isOpen ? "md:flex-[4] min-h-[260px]" : "md:flex-[1] min-h-[100px]"
+                      }`}
                   >
                     <img
                       src={ind.image}

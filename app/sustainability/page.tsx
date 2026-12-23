@@ -60,11 +60,11 @@ export default function SustainabilityPage() {
   const [activePractice, setActivePractice] = React.useState(0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F6F9] text-[#0B1221]">
+    <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#0B1221]">
       <Navbar />
       <main className="flex-1 pt-20">
         {/* Starts from One Order. One Tree. */}
-        <section className="py-20 md:py-28 bg-[#10231a] text-white">
+        <section className="py-20 md:py-28 bg-[#ffffff] text-[#0B1221]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <motion.div
@@ -73,7 +73,7 @@ export default function SustainabilityPage() {
                 transition={{ duration: 0.5 }}
                 className="lg:col-span-7"
               >
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#43c781]/40 bg-white/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#43c781]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#0B1221]/40  px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#43c781]">
                   Every Order Can Make a Difference
                 </div>
                 <h1 className="mt-5 font-heading text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.03em] leading-[0.95]">
@@ -81,15 +81,15 @@ export default function SustainabilityPage() {
                   <br />
                   <span className="text-[#43c781]">One Tree.</span>
                 </h1>
-                <p className="mt-5 text-base sm:text-lg font-semibold text-white/95">
+                <p className="mt-5 text-base sm:text-lg font-semibold text-[#0B1221]">
                   Every Purchase. A Growing Commitment.
                 </p>
-                <p className="mt-3 text-sm sm:text-base text-white/80 leading-relaxed max-w-xl">
+                <p className="mt-3 text-sm sm:text-base text-[#0B1221] leading-relaxed max-w-xl">
                   Through our proposed One Order. One Tree. initiative, MFOLKS Thermox
                   aims to support tree plantation for every eligible customer purchase—connecting
                   industrial commerce with a practical environmental contribution.
                 </p>
-                <p className="mt-3 text-xs text-[#43c781] font-semibold">
+                <p className="mt-3 text-xs text-[#0c6133ff] font-semibold">
                   Status: Proposed programme. Launch status, eligibility and plantation
                   partner details will be published once formally established.
                 </p>
@@ -105,7 +105,7 @@ export default function SustainabilityPage() {
                 >
                   <path
                     fill="none"
-                    stroke="#ffffff30"
+                    stroke="#0B1221"
                     strokeWidth="2"
                     d="M0 400h400M20 400V290h40v110M60 330h50v70M300 400V260h14v140M314 310h66v90"
                   />
@@ -115,7 +115,7 @@ export default function SustainabilityPage() {
                     transition={{ duration: 1.4, ease: "easeOut" }}
                     d="M200 400 L200 220 M200 300 L145 245 M200 270 L255 215 M200 220 L160 165 M200 220 L240 165"
                     fill="none"
-                    stroke="#e8ddc8"
+                    stroke="#8e6924ff"
                     strokeWidth="10"
                     strokeLinecap="round"
                   />
@@ -126,7 +126,7 @@ export default function SustainabilityPage() {
                     cx="200"
                     cy="155"
                     r="82"
-                    fill="#43c781"
+                    fill="#117f44ff"
                   />
                   <motion.circle
                     initial={{ scale: 0, opacity: 0 }}
@@ -135,7 +135,7 @@ export default function SustainabilityPage() {
                     cx="145"
                     cy="205"
                     r="52"
-                    fill="#43c781"
+                    fill="#0c6133ff"
                   />
                   <motion.circle
                     initial={{ scale: 0, opacity: 0 }}
@@ -144,7 +144,7 @@ export default function SustainabilityPage() {
                     cx="255"
                     cy="200"
                     r="54"
-                    fill="#43c781"
+                    fill="#0f8b49ff"
                   />
                 </svg>
               </div>
@@ -157,11 +157,10 @@ export default function SustainabilityPage() {
                   key={s.num}
                   type="button"
                   onClick={() => setActiveStep(idx)}
-                  className={`text-left border-t-2 pt-4 transition-colors ${
-                    activeStep === idx
-                      ? "border-[#43c781] text-white"
-                      : "border-white/25 text-white/65 hover:text-white"
-                  }`}
+                  className={`text-left border-t-2 pt-4 transition-colors ${activeStep === idx
+                    ? "border-[#43c781] text-[#0B1221]"
+                    : "border-[#0B1221] text-[#0B1221] hover:text-[#0B1221]"
+                    }`}
                 >
                   <div className="font-heading text-lg font-bold text-[#43c781]">
                     {s.num}
@@ -170,7 +169,7 @@ export default function SustainabilityPage() {
                 </button>
               ))}
             </div>
-            <p className="mt-5 text-sm text-white/90">
+            <p className="mt-5 text-sm text-[#0B1221]">
               {treeSteps[activeStep].desc}
             </p>
           </div>
@@ -239,11 +238,10 @@ export default function SustainabilityPage() {
                   key={p.title}
                   type="button"
                   onClick={() => setActivePractice(idx)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                    activePractice === idx
-                      ? "bg-[#189947] text-white"
-                      : "bg-white text-[#0B1221] border border-border hover:border-[#000080]"
-                  }`}
+                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${activePractice === idx
+                    ? "bg-[#189947] text-white"
+                    : "bg-white text-[#0B1221] border border-border hover:border-[#000080]"
+                    }`}
                 >
                   {p.title}
                 </button>
@@ -297,7 +295,7 @@ export default function SustainabilityPage() {
             <div className="mt-10">
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#000080] px-6 py-3 text-sm font-semibold text-white hover:bg-[#189947] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#000080] px-6 py-3 text-sm font-semibold text-white/95 hover:bg-[#189947] transition-colors"
               >
                 Join Our Sustainability Initiative
                 <ArrowRight className="h-4 w-4" />

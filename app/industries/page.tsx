@@ -42,6 +42,7 @@ const challenges = [
 const industries = [
   {
     name: "Infrastructure & Structural Engineering",
+    heroImage: "/media/industries/infra.jpg",
     headline: "Protecting the structures that connect and support modern economies.",
     image: "/media/marine-coating.jpg",
     challenges: [
@@ -57,6 +58,7 @@ const industries = [
   },
   {
     name: "Power Generation & Energy",
+    heroImage: "/media/industries/power.jpg",
     headline: "Supporting equipment operating under demanding thermal and mechanical conditions.",
     image: "/media/interior-coating.jpg",
     challenges: [
@@ -72,6 +74,7 @@ const industries = [
   },
   {
     name: "Oil, Gas & Petrochemical",
+    heroImage: "/media/industries/oilgas.jpg",
     headline: "Addressing surface challenges in demanding process environments.",
     image: "/media/tank-coating.jpg",
     challenges: [
@@ -87,6 +90,7 @@ const industries = [
   },
   {
     name: "Heavy Engineering & Steel Processing",
+    heroImage: "/media/industries/steel.jpg",
     headline: "Supporting equipment exposed to continuous mechanical stress.",
     image: "/media/shaft-coating.jpg",
     challenges: [
@@ -105,41 +109,70 @@ const industries = [
 export default function IndustriesPage() {
   const [activeChallenge, setActiveChallenge] = React.useState(0);
   const [activeIndustry, setActiveIndustry] = React.useState(0);
+  const [heroIdx, setHeroIdx] = React.useState(0);
+  const [heroPaused, setHeroPaused] = React.useState(false);
+
+  React.useEffect(() => {
+    if (heroPaused) return;
+    const id = window.setInterval(() => {
+      setHeroIdx((i) => (i + 1) % industries.length);
+    }, 3500);
+    return () => window.clearInterval(id);
+  }, [heroPaused]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F6F9] text-[#0B1221]">
       <Navbar />
       <main className="flex-1 pt-20">
-        {/* Hero */}
-        <section className="relative overflow-hidden py-12 md:py-16 bg-[#0B1221] text-white">
-          <img
-            src="/media/industries-hero-bg.jpg"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover opacity-55"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1221]/90 via-[#0B1221]/70 to-[#0B1221]/40" />
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Eyebrow label="Industries & Applications" />
-            <h1 className="mt-2 font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.06] max-w-3xl">
-              Built for Industries.{" "}
-              <span className="text-[#4ADE80]">Engineered for Surface Challenges.</span>
-            </h1>
-            <p className="mt-4 text-base text-white/80 max-w-xl leading-relaxed">
-              Thermal spray coatings and metallising systems for corrosion, wear,
-              heat, and erosion across critical industries.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {industries.map((ind, idx) => (
-                <a
-                  key={ind.name}
-                  href="#industries"
-                  onClick={() => setActiveIndustry(idx)}
-                  className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#189947] hover:border-[#189947] transition-colors"
-                >
-                  {ind.name}
-                </a>
-              ))}
+        {/* Hero with 1.5s Auto-Rotating Industry Showcase */}
+        <section className="relative overflow-hidden min-h-[calc(100vh-5rem)] flex items-center py-12 bg-white text-[#0B1221] border-b border-border/60">
+          <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-6">
+                <Eyebrow label="Industries & Applications" />
+                <h1 className="mt-2 font-heading text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#0B1221]">
+                  {industries[heroIdx].name}
+                </h1>
+                <p className="mt-4 text-base text-[#4D5B6E] max-w-xl leading-relaxed">
+                  {industries[heroIdx].headline}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {industries.map((ind, idx) => {
+                    const isActive = heroIdx === idx;
+                    return (
+                      <a
+                        key={ind.name}
+                        href="#industries"
+                        onMouseEnter={() => setHeroIdx(idx)}
+                        onClick={() => {
+                          setHeroIdx(idx);
+                          setActiveIndustry(idx);
+                        }}
+                        className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-all duration-300 ${isActive
+                          ? "bg-[#189947] border-[#189947] text-white shadow-md"
+                          : "border-border bg-[#F4F6F9] text-[#0B1221] hover:border-[#000080]"
+                          }`}
+                      >
+                        {ind.name}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="relative h-[300px] sm:h-[380px] w-full overflow-hidden rounded-3xl border border-border/70 bg-[#F4F6F9] shadow-xl">
+                  {industries.map((ind, idx) => (
+                    <img
+                      key={ind.name}
+                      src={ind.heroImage}
+                      alt={ind.name}
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${heroIdx === idx ? "opacity-100" : "opacity-0"
+                        }`}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -149,12 +182,12 @@ export default function IndustriesPage() {
                 Explore Applications
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <Link
+              {/* <Link
                 href="/#contact"
                 className="inline-flex items-center rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#0B1221] transition-colors"
               >
                 Discuss Your Application
-              </Link>
+              </Link> */}
             </div>
           </div>
         </section>
@@ -176,11 +209,10 @@ export default function IndustriesPage() {
                     type="button"
                     onMouseEnter={() => setActiveChallenge(idx)}
                     onClick={() => setActiveChallenge(idx)}
-                    className={`w-full text-left border-t-2 pt-4 pb-2 transition-colors ${
-                      activeChallenge === idx
-                        ? "border-[#189947]"
-                        : "border-border/70 opacity-75 hover:opacity-100"
-                    }`}
+                    className={`w-full text-left border-t-2 pt-4 pb-2 transition-colors ${activeChallenge === idx
+                      ? "border-[#189947]"
+                      : "border-border/70 opacity-75 hover:opacity-100"
+                      }`}
                   >
                     <h3 className="font-heading text-lg font-bold text-[#0B1221]">
                       {ch.title}
@@ -248,11 +280,10 @@ export default function IndustriesPage() {
                       type="button"
                       onMouseEnter={() => setActiveChallenge(realIdx)}
                       onClick={() => setActiveChallenge(realIdx)}
-                      className={`w-full text-left border-t-2 pt-4 pb-2 transition-colors ${
-                        activeChallenge === realIdx
-                          ? "border-[#189947]"
-                          : "border-border/70 opacity-75 hover:opacity-100"
-                      }`}
+                      className={`w-full text-left border-t-2 pt-4 pb-2 transition-colors ${activeChallenge === realIdx
+                        ? "border-[#189947]"
+                        : "border-border/70 opacity-75 hover:opacity-100"
+                        }`}
                     >
                       <h3 className="font-heading text-lg font-bold text-[#0B1221]">
                         {ch.title}
@@ -286,11 +317,10 @@ export default function IndustriesPage() {
                   key={ind.name}
                   type="button"
                   onClick={() => setActiveIndustry(idx)}
-                  className={`rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors ${
-                    activeIndustry === idx
-                      ? "bg-[#000080] text-white"
-                      : "bg-white text-[#0B1221] border border-border hover:border-[#000080]"
-                  }`}
+                  className={`rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors ${activeIndustry === idx
+                    ? "bg-[#000080] text-white"
+                    : "bg-white text-[#0B1221] border border-border hover:border-[#000080]"
+                    }`}
                 >
                   0{idx + 1}. {ind.name}
                 </button>
