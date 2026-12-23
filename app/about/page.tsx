@@ -79,11 +79,11 @@ export default function AboutPage() {
       <Navbar />
       <main className="flex-1 pt-20">
         {/* Who We Are */}
-        <section className="relative overflow-hidden min-h-[calc(100vh-5rem)] flex items-center pb-16 pt-12 bg-[#0B1221] text-white">
+        <section className="relative overflow-hidden min-h-[460px] md:min-h-[calc(100vh-5rem)] flex items-end md:items-center py-12 md:py-16 bg-[#0B1221] text-white">
           <img
             src="/media/about-hero-bg.jpg"
             alt="Thermal spray coating on industrial gear shaft"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-[70%_center] md:object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B1221]/92 via-[#0B1221]/65 to-transparent" />
 

@@ -21,9 +21,9 @@ export default function Home() {
         <SolutionsStackSection />
         <GlobalPresenceSection />
         <CustomersSection />
+        <MediaCoverageSection />
         <TestimonialsSection />
         <FaqSection />
-        <MediaCoverageSection />
       </main>
       <Footer />
     </div>

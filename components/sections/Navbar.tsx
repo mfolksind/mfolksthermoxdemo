@@ -232,7 +232,7 @@ export function Navbar() {
                 </SheetHeader>
                 <nav className="flex flex-col gap-2 py-6">
                   <a
-                    href="#products"
+                    href="/products"
                     onClick={() => setOpen(false)}
                     className="rounded-xl px-3 py-2.5 text-base font-semibold text-[#0B1221] hover:bg-[#F4F6F9] hover:text-[#000080]"
                   >
