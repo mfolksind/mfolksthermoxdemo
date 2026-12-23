@@ -83,10 +83,16 @@ export function clearAuthSession() {
 
 export function resolveMediaUrl(path?: string): string {
   if (!path) return "/media/shaft-coating.jpg";
-  if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("/")) {
+  if (path.startsWith("http://") || path.startsWith("https://")) {
     return path;
   }
   const host = API_BASE.replace(/\/api\/?$/, "");
+  if (path.startsWith("/uploads")) {
+    return `${host}${path}`;
+  }
+  if (path.startsWith("/")) {
+    return path;
+  }
   return `${host}/uploads/${path.replace(/^uploads\//, "")}`;
 }
 
