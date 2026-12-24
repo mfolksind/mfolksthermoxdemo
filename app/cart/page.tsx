@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { Trash2, Plus, Minus, MapPin, ShoppingBag } from "lucide-react";
-import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import {
@@ -114,7 +113,6 @@ export default function CartPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F6F9] text-[#0B1221]">
-      <Navbar />
       <main className="flex-1 pt-28 pb-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Eyebrow label="Your Cart & Addresses" />

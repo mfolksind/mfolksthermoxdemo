@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 
@@ -61,7 +60,6 @@ export default function SustainabilityPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#0B1221]">
-      <Navbar />
       <main className="flex-1 pt-20">
         {/* Starts from One Order. One Tree. */}
         <section className="py-20 md:py-28 bg-[#ffffff] text-[#0B1221]">
@@ -294,7 +292,7 @@ export default function SustainabilityPage() {
 
             <div className="mt-10">
               <Link
-                href="/#contact"
+                href="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-[#000080] px-6 py-3 text-sm font-semibold text-white/95 hover:bg-[#189947] transition-colors"
               >
                 Join Our Sustainability Initiative

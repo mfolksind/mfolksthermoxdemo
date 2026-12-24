@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, ArrowUpRight, User, ShoppingCart } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
@@ -109,9 +110,9 @@ export function Navbar() {
             <NavigationMenu>
               <NavigationMenuList className="gap-1">
                 <NavigationMenuItem>
-                  <NavigationMenuLink href="/about" className={linkClass}>
+                  <Link href="/about" className={linkClass}>
                     About
-                  </NavigationMenuLink>
+                  </Link>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
@@ -129,7 +130,7 @@ export function Navbar() {
                     <ul className="grid w-[460px] gap-2 p-3 bg-white rounded-xl">
                       {productLinks.map((item) => (
                         <li key={item.title}>
-                          <NavigationMenuLink
+                          <Link
                             href={item.href}
                             className="flex items-center gap-3.5 rounded-xl p-2.5 transition-colors hover:bg-[#F4F6F9] group"
                           >
@@ -149,7 +150,7 @@ export function Navbar() {
                                 {item.spec}
                               </p>
                             </div>
-                          </NavigationMenuLink>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -158,9 +159,9 @@ export function Navbar() {
 
                 {navLinks.slice(1).map((item) => (
                   <NavigationMenuItem key={item.label}>
-                    <NavigationMenuLink href={item.href} className={linkClass}>
+                    <Link href={item.href} className={linkClass}>
                       {item.label}
-                    </NavigationMenuLink>
+                    </Link>
                   </NavigationMenuItem>
                 ))}
               </NavigationMenuList>
@@ -199,8 +200,8 @@ export function Navbar() {
               <span>{user ? user.name.split(" ")[0] : "Sign In"}</span>
             </button>
 
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className={cn(
                 buttonVariants({ variant: "outline" }),
                 "hidden sm:inline-flex rounded-full px-6 h-10 font-semibold transition-colors",
@@ -210,7 +211,7 @@ export function Navbar() {
               )}
             >
               Get a Quote
-            </a>
+            </Link>
 
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger
@@ -231,26 +232,26 @@ export function Navbar() {
                   <BrandLogo variant="light" />
                 </SheetHeader>
                 <nav className="flex flex-col gap-2 py-6">
-                  <a
+                  <Link
                     href="/products"
                     onClick={() => setOpen(false)}
                     className="rounded-xl px-3 py-2.5 text-base font-semibold text-[#0B1221] hover:bg-[#F4F6F9] hover:text-[#000080]"
                   >
                     Products
-                  </a>
+                  </Link>
                   {navLinks.map((link) => (
-                    <a
+                    <Link
                       key={link.label}
                       href={link.href}
                       onClick={() => setOpen(false)}
                       className="rounded-xl px-3 py-2.5 text-base font-semibold text-[#0B1221] hover:bg-[#F4F6F9] hover:text-[#000080]"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   ))}
                   <div className="pt-4 mt-2 border-t border-border">
-                    <a
-                      href="#contact"
+                    <Link
+                      href="/contact"
                       onClick={() => setOpen(false)}
                       className={cn(
                         buttonVariants(),
@@ -258,7 +259,7 @@ export function Navbar() {
                       )}
                     >
                       Get a Quote
-                    </a>
+                    </Link>
                   </div>
                 </nav>
               </SheetContent>

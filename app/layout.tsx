@@ -1,6 +1,8 @@
+import * as React from "react";
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { Navbar } from "@/components/sections/Navbar";
 import "./globals.css";
 
 const inter = Inter({
@@ -29,7 +31,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${plusJakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#F4F6F9] text-[#0B1221]">
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <React.Suspense fallback={null}>
+            <Navbar />
+          </React.Suspense>
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );

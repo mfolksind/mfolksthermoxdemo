@@ -67,7 +67,7 @@ export function FaqSection() {
             </p>
 
             <a
-              href="#contact"
+              href="/contact"
               className={cn(
                 buttonVariants({ variant: "outline" }),
                 "mt-7 rounded-full border-[#000080] text-[#000080] hover:bg-[#000080] hover:text-white px-6 h-10 font-semibold group inline-flex items-center"

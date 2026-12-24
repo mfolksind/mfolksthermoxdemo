@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 
@@ -76,7 +75,6 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F6F9] text-[#0B1221]">
-      <Navbar />
       <main className="flex-1 pt-20">
         {/* Who We Are */}
         {/* <section className="relative overflow-hidden min-h-[460px] md:min-h-[calc(100vh-5rem)] flex items-end md:items-center py-12 md:py-16 bg-[#0B1221] text-white">
@@ -112,7 +110,7 @@ export default function AboutPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#0B1221] transition-colors"
                 >
                   Connect With Our Team

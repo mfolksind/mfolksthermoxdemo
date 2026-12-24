@@ -53,7 +53,7 @@ export function MediaCoverageSection() {
             </p>
             <div className="mt-6">
               <a
-                href="#contact"
+                href="/contact"
                 className="inline-flex items-center gap-2 rounded-md bg-[#0B1221] px-6 py-3 text-sm font-semibold text-white hover:bg-[#000080] transition-colors"
               >
                 <span>Contact us</span>

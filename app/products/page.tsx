@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Search, Star, X, ChevronLeft, ChevronRight } from "lucide-react";
-import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import {
@@ -17,7 +17,8 @@ import {
   type ApiReview,
 } from "@/lib/api";
 
-export default function ProductsPage() {
+function ProductsContent() {
+  const searchParams = useSearchParams();
   const [products, setProducts] = React.useState<ApiProduct[]>([]);
   const [categories, setCategories] = React.useState<{ _id: string; name: string }[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -32,12 +33,12 @@ export default function ProductsPage() {
   const [inStock, setInStock] = React.useState(false);
 
   React.useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const q = params.get("search");
-    const cat = params.get("category");
-    if (q) setSearch(q);
-    if (cat) setCategory(cat);
-  }, []);
+    const q = searchParams.get("search") || "";
+    const cat = searchParams.get("category") || "";
+    setSearch(q);
+    setCategory(cat);
+    setPage(1);
+  }, [searchParams]);
 
   // Selected product modal
   const [selected, setSelected] = React.useState<ApiProduct | null>(null);
@@ -115,7 +116,6 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F6F9] text-[#0B1221]">
-      <Navbar />
       <main className="flex-1 pt-28 pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
@@ -334,7 +334,7 @@ export default function ProductsPage() {
                 )}
                 <div className="mt-4">
                   <a
-                    href="/#contact"
+                    href="/contact"
                     onClick={() => setSelected(null)}
                     className="inline-flex items-center rounded-full bg-[#000080] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#189947] transition-colors"
                   >
@@ -426,5 +426,13 @@ export default function ProductsPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <React.Suspense fallback={null}>
+      <ProductsContent />
+    </React.Suspense>
   );
 }

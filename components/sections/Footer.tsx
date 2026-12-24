@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { ArrowRight, Mail, Phone, MapPin, Check } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Button } from "@/components/ui/button";
@@ -66,24 +67,29 @@ export function Footer() {
             </h3>
             <ul className="space-y-3 text-sm text-slate-300">
               <li>
-                <a href="#products" className="hover:text-white transition-colors">
+                <Link href="/products" className="hover:text-white transition-colors">
+                  All Products
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?search=Wire" className="hover:text-white transition-colors">
                   Thermal Spray Wires
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#products" className="hover:text-white transition-colors">
+                <Link href="/products?search=Powder" className="hover:text-white transition-colors">
                   Thermal Spray Powders
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#products" className="hover:text-white transition-colors">
+                <Link href="/products?search=HVOF" className="hover:text-white transition-colors">
                   HVOF &amp; Arc Equipment
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#products" className="hover:text-white transition-colors">
+                <Link href="/products?search=Plant" className="hover:text-white transition-colors">
                   Turnkey Coating Plants
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -95,24 +101,29 @@ export function Footer() {
             </h3>
             <ul className="space-y-3 text-sm text-slate-300">
               <li>
-                <a href="#presence" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-white transition-colors">
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#presence" className="hover:text-white transition-colors">
-                  Global Presence
-                </a>
+                <Link href="/industries" className="hover:text-white transition-colors">
+                  Industries
+                </Link>
               </li>
               <li>
-                <a href="#testimonials" className="hover:text-white transition-colors">
-                  Testimonials
-                </a>
+                <Link href="/sustainability" className="hover:text-white transition-colors">
+                  Sustainability
+                </Link>
               </li>
               <li>
-                <a href="#faq" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/#faq" className="hover:text-white transition-colors">
                   Technical FAQ
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

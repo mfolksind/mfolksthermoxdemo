@@ -210,7 +210,7 @@ export function SolutionsStackSection() {
                       <div className="my-4 h-px w-full bg-border" />
                       <p className="text-sm leading-relaxed text-[#4D5B6E]">{slide.text}</p>
                       <a
-                        href="#contact"
+                        href="/contact"
                         aria-label={`Enquire about ${slide.title}`}
                         className="absolute -bottom-5 right-8 flex h-11 w-11 items-center justify-center rounded-full bg-[#000080] text-white ring-[6px] ring-white transition-colors hover:bg-[#189947]"
                       >

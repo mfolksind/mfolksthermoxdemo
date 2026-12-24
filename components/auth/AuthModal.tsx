@@ -127,7 +127,7 @@ export function AuthModal({ open, onClose, onAuthChange }: AuthModalProps) {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Rajesh Kulkarni"
+                      placeholder="User"
                       className="w-full rounded-xl border border-border px-4 py-2.5 text-sm text-[#0B1221] focus:border-[#000080] focus:outline-none"
                     />
                   </div>
